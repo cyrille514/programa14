@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Nombres Estricto</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style type="text/tailwindcss">
+  @layer base {
+
+     :root {
+
+      @apply text-sm;
+
+       line-height: 1.5;
+     }
+  }
+</style>
+
+</head>
+<body class="bg-[#2FA084] bg-cover bg-center bg-no-repeat w-full min-h-screen flex items-center justify-center p-4 sm:p-8 md:p-16 select-none font-sans text-gray-900 antialiased">
+
+    <!-- Contenedor 'Main' Ampliado y Panorámico -->
+    <main class="bg-white p-8 sm:p-14 w-full max-w-3xl min-h-[500px] flex flex-col justify-between border-2 border-slate-200 rounded-3xl shadow-2xl text-center transition-all duration-300">
+        
+        <div>
+            <header class="text-center mb-8">
+                <h1 class="text-2xl sm:text-3xl font-bold text-[#443199] tracking-tight uppercase">Validador de Nombres</h1>
+                <p class="text-lg font-bold text-black mt-3">Solo se permiten letras y apóstrofes </p>
+            </header>
+
+            <!-- Formulario Panorámico -->
+            <form id="validador-form" class="space-y-8" novalidate>
+                <div class="text-left">
+                    <label for="input-nombre" class="block text-sm font-bod text-black mb-3 uppercase tracking-wide">
+                        Escribe un texto para verificar:
+                    </label>
+                    <!-- CORREGIDO: Se quitó 'font-black' y se configuró con un grosor estilizado normal -->
+                    <input 
+                        type="text" 
+                        id="input-nombre" 
+                        placeholder="Ej. O'Connor o D'Onoffrio" 
+                        required
+                        autocomplete="off"
+                        class="w-full px-6 py-4 border-2 border-slate-300 rounded-2xl text-slate-800 font-normal text-xl sm:text-2xl focus:ring-4 focus:ring-blue-400 focus:border-blue-500 outline-none transition-all bg-gray-50/50 shadow-inner"
+                    >
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full bg-[#4BB8FA] hover:bg-emerald-700 text-white font-black py-5 px-8 rounded-2xl transition-all duration-200 cursor-pointer shadow-md active:scale-98 text-center text-xl tracking-widest uppercase"
+                >
+                    Verificar Nombre
+                </button>
+            </form>
+        </div>
+
+        <!-- Bloque Oculto para Mostrar Resultados Dinámicos Ampliados -->
+        <section id="resultado-validacion" class="mt-8 p-5 rounded-2xl border-4 hidden transition-all duration-300 shadow-xl">
+            <p id="texto-validacion" class="text-xl sm:text-2xl font-black text-center tracking-wide"></p>
+        </section>
+
+    </main>
+
+    <!-- Única vinculación JavaScript al final del cuerpo -->
+    <script src="./js/app.js"></script>
+</body>
+</html>
